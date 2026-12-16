@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Zyra Marie Locus, Software QA Engineer.">
+  <title>Zyra Marie Locus | QA Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#241b20; --muted:#6f6269; --rose:#c46a86; --rose-dark:#8d3656;
+      --blush:#f0cbd7; --blush-light:#fbf0f4; --cream:#fffdfc;
+      --line:#e8d8df; --white:#fff; --sage:#667c70;
+      --wine:#351d2a; --shadow:0 18px 48px rgba(53,29,42,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--rose-dark)}
+    .container{width:min(1080px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,253,252,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .wordmark{font-family:"DM Sans",sans-serif;font-size:1.12rem;font-weight:800;letter-spacing:-.045em}
+    .wordmark span{color:var(--rose-dark)}
+    .navlinks{display:flex;gap:27px;font-size:.82rem;color:var(--muted);font-weight:600}
+    .navlinks a{transition:color .2s}
+    .navlinks a:hover{color:var(--rose-dark)}
+    .hero{position:relative;overflow:hidden;padding:112px 0 100px;background:var(--wine);color:white}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(240,203,215,.34);border-radius:50%;right:-145px;top:-205px;box-shadow:0 0 0 42px rgba(240,203,215,.07),0 0 0 90px rgba(240,203,215,.045)}
+    .hero:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(240,203,215,.22);border-radius:50%;right:16%;bottom:-175px}
+    .hero-inner{position:relative;z-index:1;max-width:850px}
+    .eyebrow{font-size:.7rem;letter-spacing:.19em;text-transform:uppercase;color:var(--rose-dark);font-weight:800}
+    .hero .eyebrow{color:#f0b7c9}
+    h1,h2,.serif{font-family:"DM Sans",sans-serif}
+    h1{font-size:clamp(3.3rem,8vw,6.2rem);line-height:.99;letter-spacing:-.075em;font-weight:800;margin:22px 0 24px}
+    h1 em{font-style:normal;color:#f0a9c0}
+    .intro{max-width:700px;color:#f0e5e9;font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:3px;font-size:.83rem;font-weight:800;letter-spacing:.015em;transition:.2s}
+    .button.primary{background:#f0b7c9;color:#351d2a;border:1px solid #f0b7c9}
+    .button.primary:hover{background:#fff;color:#351d2a;transform:translateY(-2px)}
+    .button.outline{border:1px solid rgba(255,255,255,.55);color:white;background:transparent}
+    .button.outline:hover{background:white;color:var(--wine);transform:translateY(-2px)}
+    .hero-note{margin-top:34px;color:#e5cfd7;font-size:.78rem;letter-spacing:.055em;font-weight:600;text-transform:uppercase}
+    .hero-note span{color:#f0a9c0;padding:0 8px}
+    section{padding:84px 0;border-bottom:1px solid var(--line)}
+    .section-top{margin-bottom:36px}
+    .section-top h2{font-size:clamp(2.15rem,4.4vw,3.15rem);font-weight:800;letter-spacing:-.06em;line-height:1.08;margin:10px 0 12px}
+    .section-top p{max-width:650px;color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:start}
+    .about-copy p{color:#5f5359;margin:0 0 16px}
+    .quote-card{padding:30px;background:var(--blush-light);border:1px solid var(--line);border-left:4px solid var(--rose-dark);position:relative}
+    .quote-mark{font-family:Georgia,serif;font-size:3.5rem;color:#c46a86;line-height:.8}
+    .quote-card p{font-size:1.18rem;line-height:1.55;font-weight:700;letter-spacing:-.025em;margin:10px 0 0}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+    .stat{padding:16px 13px;border-top:3px solid var(--rose-dark);background:#fff}
+    .stat strong{display:block;font-size:1.55rem;font-weight:800;letter-spacing:-.05em;color:var(--rose-dark)}
+    .stat span{font-size:.73rem;color:var(--muted);font-weight:600}
+    .timeline{border-left:2px solid #d8a8b8;margin-left:8px;padding-left:27px}
+    .timeline-item{position:relative;padding:0 0 36px}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-item:before{content:"";position:absolute;left:-34px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--rose-dark);box-shadow:0 0 0 5px var(--blush-light)}
+    .timeline-item h3{font-size:1.08rem;margin:0;font-weight:800;letter-spacing:-.02em}
+    .timeline-item .meta{font-size:.8rem;color:var(--rose-dark);font-weight:800}
+    .timeline-item ul{padding-left:19px;margin:12px 0 0;color:#5f5359}
+    .timeline-item li{padding:3px 0}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .skill-card,.project-card{background:white;border:1px solid var(--line);padding:23px;transition:transform .2s,box-shadow .2s}
+    .skill-card:hover,.project-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .skill-card .number{font-size:.9rem;font-weight:800;color:var(--rose-dark);letter-spacing:.08em}
+    .skill-card h3{font-size:1rem;margin:7px 0;font-weight:800;letter-spacing:-.02em}
+    .skill-card p,.project-card p{font-size:.9rem;color:var(--muted);margin:0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+    .project-card{padding:27px;border-top:3px solid var(--rose-dark)}
+    .project-type{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dark);font-weight:800}
+    .project-card h3{font-size:1.28rem;font-weight:800;letter-spacing:-.04em;line-height:1.25;margin:10px 0}
+    .project-card .tech{margin-top:17px;color:var(--sage);font-size:.77rem;font-weight:700}
+    .project-card.in-progress{background:#fcf7f9;border-style:dashed;border-top-style:solid}
+    .education-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    .education-card{padding:25px;background:var(--blush-light);border:1px solid var(--line);border-top:3px solid var(--rose-dark)}
+    .education-card h3{font-size:1.2rem;font-weight:800;letter-spacing:-.035em;margin:8px 0}
+    .education-card p{color:var(--muted);margin:0;font-size:.9rem}
+    .contact{background:#f7e8ee;padding:68px 0;border-bottom:0}
+    .contact .eyebrow{color:var(--rose-dark)}
+    .contact h2{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;letter-spacing:-.065em;line-height:1.04;margin:12px 0}
+    .contact p{color:#5f5359;max-width:590px}
+    .contact-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px}
+    .contact-links a{color:var(--rose-dark);font-weight:800;border-bottom:2px solid #d9a6b8;padding-bottom:3px}
+    footer{padding:22px 0;color:var(--muted);font-size:.78rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+    .disclaimer{font-size:.77rem;color:#887b81;margin-top:18px}
+    @media(max-width:760px){
+      .navlinks{gap:13px;font-size:.75rem}.navlinks a:nth-child(2){display:none}
+      .hero{padding:82px 0 76px}.about-grid{grid-template-columns:1fr;gap:25px}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:540px){
+      .container{width:calc(100% - 30px)}nav{min-height:66px}.navlinks{gap:11px}
+      .navlinks a:nth-child(3),.navlinks a:nth-child(4){display:none}
+      section{padding:62px 0}.skills-grid,.project-grid,.education-grid{grid-template-columns:1fr}
+      .stat-row{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:1.25rem}
+      .footer-inner{display:block}.footer-inner span{display:block;margin-top:5px}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a class="wordmark" href="#home">Zyra <span>Locus.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="eyebrow">Software Quality Assurance · Philippines</div>
+        <h1>Thoughtful testing.<br><em>Confident</em> releases.</h1>
+        <p class="intro">I’m <strong>Zyra Marie Locus</strong>, a Software QA Engineer with 2+ years of hands-on experience across web, mobile, and embedded systems. I bring a structured, detail-driven approach to testing, defect investigation, and product quality—helping teams release with confidence.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work&nbsp; ↗</a>
+          <a class="button outline" href="mailto:locuszyra@gmail.com">Get in touch</a>
+        </div>
+        <div class="hero-note">Manual QA <span>✦</span> Product Quality <span>✦</span> Growing in Automation</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-top"><div class="eyebrow">01 / A little introduction</div><h2>I test with purpose.<br>I deliver with confidence.</h2></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I’m an Electronics and Communications Engineering graduate with hands-on QA experience across web, mobile, and embedded products. My work has involved designing and executing test cases, exploratory testing, regression testing, defect investigation, and validating expected behavior across different environments.</p>
+          <p>I take ownership of test execution, communicate findings clearly, and work closely with developers to investigate issues and reduce release risk. I’m expanding my technical toolkit in JavaScript and API testing as I build toward automation.</p>
+          <div class="stat-row">
+            <div class="stat"><strong>2+ yrs</strong><span>QA experience</span></div>
+            <div class="stat"><strong>100+</strong><span>Test cases per sprint</span></div>
+            <div class="stat"><strong>3</strong><span>Product environments</span></div>
+          </div>
+        </div>
+        <aside class="quote-card">
+          <div class="quote-mark">“</div>
+          <p>Good quality assurance is more than finding bugs. It is understanding the experience, anticipating risks, and helping teams deliver with confidence.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-top"><div class="eyebrow">02 / Career journey</div><h2>Experience</h2><p>Practical testing experience, collaboration, and a continuous-learning mindset.</p></div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <h3>Software QA Engineer · Sercomm Philippines Inc.</h3>
+          <div class="meta">April 2024 – Present</div>
+          <ul>
+            <li>Designed and executed 100+ test cases per sprint across web, mobile, and embedded products.</li>
+            <li>Performed functional, regression, exploratory, end-to-end, CLI, and serial-console testing.</li>
+            <li>Validated backend data using SQL and managed defects using Azure DevOps, Jira, and Redmine.</li>
+            <li>Collaborated with developers and cross-functional Agile teams to clarify behavior, investigate issues, and support quality releases.</li>
+            <li>Continuing to strengthen JavaScript and API testing skills for a future move into test automation.</li>
+          </ul>
+        </article>
+        <article class="timeline-item">
+          <h3>QA Engineer Intern · Rakso CT</h3>
+          <div class="meta">August – September 2022</div>
+          <ul>
+            <li>Supported manual testing of web and mobile applications.</li>
+            <li>Performed functional, UI, cross-browser, regression, and release testing.</li>
+            <li>Logged and tracked defects in Jira with clear reproduction details.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-top"><div class="eyebrow">03 / What I work with</div><h2>Skills & toolkit</h2><p>A practical foundation in manual QA, technical validation, and developing automation skills.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card"><div class="number">01</div><h3>Manual Testing</h3><p>Functional, regression, exploratory, end-to-end, test case design, execution, and defect reporting.</p></article>
+        <article class="skill-card"><div class="number">02</div><h3>Technical Testing</h3><p>SQL data validation, CLI testing, serial/UART communication, embedded device validation, and log review.</p></article>
+        <article class="skill-card"><div class="number">03</div><h3>QA Tools</h3><p>Azure DevOps, Jira, Redmine, Jupyter Notebook, and Linux (Ubuntu).</p></article>
+        <article class="skill-card"><div class="number">04</div><h3>Programming & Data</h3><p>JavaScript (learning), Python (basic), SQL, Pandas, and scikit-learn.</p></article>
+        <article class="skill-card"><div class="number">05</div><h3>API & Automation</h3><p>REST/JSON concepts and Postman (learning); developing JavaScript skills for UI automation.</p></article>
+        <article class="skill-card"><div class="number">06</div><h3>Ways of Working</h3><p>Agile/Scrum, SDLC, STLC, analytical thinking, collaboration, and clear test documentation.</p></article>
+      </div>
+      <p class="disclaimer">Tools marked “learning” represent active development, not claimed professional proficiency.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-top"><div class="eyebrow">04 / Selected work</div><h2>Projects & research</h2><p>A selection of engineering and QA work. Professional product information is kept high-level to respect confidentiality.</p></div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-type">Machine Learning · Academic</div>
+          <h3>Crime Prediction Using Machine Learning</h3>
+          <p>Developed predictive models using historical crime datasets. The work included data cleaning, feature engineering, model training, and evaluation.</p>
+          <div class="tech">Python · Pandas · scikit-learn · Jupyter Notebook</div>
+        </article>
+        <article class="project-card">
+          <div class="project-type">AI · Computer Vision · Academic</div>
+          <h3>ADDVANS — Driver Drowsiness Detection</h3>
+          <p>Contributed to an AI-assisted driver drowsiness detection and accident-notification prototype. Presented at the PUP Undergraduate Research Competition in 2023.</p>
+          <div class="tech">Python · TensorFlow/Keras · OpenCV · Arduino · GPS · GSM</div>
+        </article>
+        <article class="project-card">
+          <div class="project-type">Professional QA · Product Testing</div>
+          <h3>Multi-platform Quality Assurance</h3>
+          <p>Executed sprint-based test coverage across web, mobile, and embedded products, including functional, regression, exploratory, end-to-end, CLI, and serial-console testing.</p>
+          <div class="tech">Test design · Execution · SQL · Defect tracking</div>
+        </article>
+        <article class="project-card in-progress">
+          <div class="project-type">Learning roadmap · In progress</div>
+          <h3>Automation & API Testing</h3>
+          <p>This space is reserved for completed JavaScript, Playwright, and Postman projects, with test evidence and public GitHub repositories added as they become ready.</p>
+          <div class="tech">JavaScript · Playwright (planned) · Postman (learning)</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-top"><div class="eyebrow">05 / Education</div><h2>Education & continued learning</h2></div>
+      <div class="education-grid">
+        <article class="education-card">
+          <div class="eyebrow">2023 · DOST Scholar</div>
+          <h3>BS Electronics and Communications Engineering</h3>
+          <p>Polytechnic University of the Philippines<br>Sto. Tomas, Batangas</p>
+        </article>
+        <article class="education-card">
+          <div class="eyebrow">Certifications</div>
+          <h3>Professional learning</h3>
+          <p>Google Data Analytics Professional Certificate<br>Cisco Networking Basics<br>Introduction to Cybersecurity — Cisco<br>Deep Learning coursework</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="eyebrow">06 / Contact</div>
+      <h2>Let's create better<br>digital experiences.</h2>
+      <p>I'm open to QA opportunities where I can contribute my testing experience, keep learning, and help teams deliver reliable products.</p>
+      <div class="contact-links">
+        <a href="mailto:locuszyra@gmail.com">locuszyra@gmail.com ↗</a>
+        <a href="https://www.linkedin.com/in/zyra-locus" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Zyra Marie Locus</span><span>Designed with care · QA Engineer Portfolio</span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
